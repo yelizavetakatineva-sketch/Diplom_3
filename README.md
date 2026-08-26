@@ -34,3 +34,22 @@
 
 ```bash
 python3 -m pip install -r requirements.txt
+```
+
+## Запуск тестов
+
+```bash
+python3 -m pytest -v
+```
+
+## Создание Allure-результатов
+
+```bash
+python3 -m pytest --alluredir=allure_results
+```
+
+## Открытие Allure-отчёта
+
+```bash
+allure serve allure_results
+```

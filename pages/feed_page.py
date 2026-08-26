@@ -16,9 +16,4 @@ class FeedPage(BasePage):
     def wait_order_in_progress(self, order_number):
         self.wait.until(
             lambda driver: order_number in self.get_orders_in_progress()
-        )
-
-    def wait_order_in_progress(self, order_number):
-        self.wait.until(
-            lambda driver: order_number in self.get_orders_in_progress()
-        )    
+        ) 
