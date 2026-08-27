@@ -24,14 +24,15 @@ class TestOrderFeed:
         )
         login_page.wait_for_url(Urls.MAIN_PAGE)
 
-
         main_page.add_ingredient_to_order()
         main_page.click_order_button()
         main_page.get_order_number()
         main_page.close_order_modal()
 
         feed_page.open(Urls.FEED_PAGE)
-        total_after = feed_page.get_total_orders()
+        total_after = feed_page.wait_total_orders_increase(
+            total_before
+        )
 
         assert total_after > total_before
 
@@ -57,9 +58,11 @@ class TestOrderFeed:
         main_page.close_order_modal()
 
         feed_page.open(Urls.FEED_PAGE)
-        today_after = feed_page.get_today_orders()
+        today_after = feed_page.wait_today_orders_increase(
+            today_before
+        )
 
-        assert today_after > today_before    
+        assert today_after > today_before
 
     @allure.title('Номер нового заказа появляется в разделе «В работе»')
     def test_order_appears_in_progress(self, driver, user_data):
@@ -83,4 +86,4 @@ class TestOrderFeed:
         feed_page.open(Urls.FEED_PAGE)
         feed_page.wait_order_in_progress(order_number)
 
-        assert order_number in feed_page.get_orders_in_progress()  
+        assert order_number in feed_page.get_orders_in_progress() 
