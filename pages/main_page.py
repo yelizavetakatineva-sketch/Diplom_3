@@ -1,5 +1,4 @@
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
 
 from pages.base_page import BasePage
 from pages.locators import MainPageLocators
@@ -46,29 +45,17 @@ class MainPage(BasePage):
 
     @allure.step('Нажать кнопку «Оформить заказ»')
     def click_order_button(self):
-        order_button = self.find(MainPageLocators.ORDER_BUTTON)
-        self.driver.execute_script(
-            'arguments[0].click();',
-            order_button
-        )
+        self.click(MainPageLocators.ORDER_BUTTON)
 
     @allure.step('Получить номер созданного заказа')
     def get_order_number(self):
-        WebDriverWait(self.driver, 30).until(
-            lambda driver: self.get_text(
-                MainPageLocators.ORDER_NUMBER
-            ) != '9999'
+        order_number = self.wait_for_text_to_change(
+            MainPageLocators.ORDER_NUMBER,
+            '9999'
         )
-        return self.get_text(
-            MainPageLocators.ORDER_NUMBER
-        ).replace('#', '')    
+
+        return order_number.replace('#', '')   
 
     @allure.step('Закрыть окно созданного заказа')
     def close_order_modal(self):
-        close_button = self.find(
-            MainPageLocators.ORDER_MODAL_CLOSE_BUTTON
-        )
-        self.driver.execute_script(
-            'arguments[0].click();',
-            close_button
-        )
+        self.click(MainPageLocators.ORDER_MODAL_CLOSE_BUTTON)

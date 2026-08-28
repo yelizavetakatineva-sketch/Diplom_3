@@ -6,9 +6,13 @@ from selenium.webdriver.support.ui import WebDriverWait
 
 class BasePage:
 
+    DEFAULT_TIMEOUT = 10
+    EXTENDED_TIMEOUT = 30
+    POLL_FREQUENCY = 2
+
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 10)
+        self.wait = WebDriverWait(driver, self.DEFAULT_TIMEOUT)
 
     @allure.step('Открыть страницу {url}')
     def open(self, url):
@@ -37,6 +41,31 @@ class BasePage:
     @allure.step('Получить текст элемента')
     def get_text(self, locator):
         return self.find(locator).text
+
+    @allure.step('Дождаться изменения текста элемента')
+    def wait_for_text_to_change(self, locator, initial_text):
+        WebDriverWait(
+            self.driver,
+            self.EXTENDED_TIMEOUT
+        ).until(
+            lambda driver: self.get_text(locator) != initial_text
+        )
+
+        return self.get_text(locator)
+
+    @allure.step('Дождаться увеличения числового значения элемента')
+    def wait_for_number_to_increase(self, locator, initial_number):
+        WebDriverWait(
+            self.driver,
+            self.EXTENDED_TIMEOUT,
+            poll_frequency=self.POLL_FREQUENCY
+        ).until(
+            lambda driver: (
+                driver.refresh() or int(self.get_text(locator))
+            ) > initial_number
+        )
+
+        return int(self.get_text(locator))
 
     @allure.step('Дождаться перехода на страницу {url}')
     def wait_for_url(self, url):
