@@ -1,55 +1,36 @@
 # Diplom_3
 
-Автотесты пользовательского интерфейса Stellar Burgers.
+Automated UI tests for the Stellar Burgers web application.
 
-## Проверяемая функциональность
+## Tested Functionality
 
-### Основная страница
+### Main Page
 
-- переход в «Конструктор»;
-- переход в «Ленту заказов»;
-- открытие окна с деталями ингредиента;
-- закрытие окна с деталями ингредиента;
-- увеличение счётчика ингредиента после добавления в заказ.
+- Navigation to the Constructor;
+- Navigation to the Order Feed;
+- Opening the ingredient details modal by clicking on an ingredient;
+- Closing the ingredient details modal;
+- Verifying that the ingredient counter increases after adding an ingredient to an order.
 
-### Лента заказов
+### Order Feed
 
-- увеличение счётчика «Выполнено за всё время»;
-- увеличение счётчика «Выполнено за сегодня»;
-- появление номера нового заказа в разделе «В работе».
+- Verifying that the "Completed all time" counter increases after creating a new order;
+- Verifying that the "Completed today" counter increases after creating a new order;
+- Verifying that a new order number appears in the "In Progress" section after placing an order.
 
-Тесты выполняются в Google Chrome и Mozilla Firefox.
+Tests are executed in Google Chrome and Mozilla Firefox using the Page Object pattern. Allure is used for test reporting.
 
-## Структура проекта
+## Project Structure
 
-- `pages/` — Page Object, методы страниц и локаторы;
-- `tests/` — UI-тесты;
-- `conftest.py` — фикстуры браузеров и тестового пользователя;
-- `helpers.py` — генерация данных пользователя;
-- `urls.py` — адреса страниц и API;
-- `allure_results/` — результаты запуска для Allure;
-- `requirements.txt` — зависимости проекта.
+- `pages/` — Page Object classes, page methods, and locators;
+- `tests/` — UI tests;
+- `conftest.py` — browser and test user fixtures;
+- `helpers.py` — test user data generation;
+- `urls.py` — page and API URLs;
+- `allure_results/` — Allure test execution results;
+- `requirements.txt` — project dependencies.
 
-## Установка зависимостей
+## Installing Dependencies
 
 ```bash
 python3 -m pip install -r requirements.txt
-```
-
-## Запуск тестов
-
-```bash
-python3 -m pytest -v
-```
-
-## Создание Allure-результатов
-
-```bash
-python3 -m pytest --alluredir=allure_results
-```
-
-## Открытие Allure-отчёта
-
-```bash
-allure serve allure_results
-```
