@@ -34,3 +34,22 @@ Tests are executed in Google Chrome and Mozilla Firefox using the Page Object pa
 
 ```bash
 python3 -m pip install -r requirements.txt
+```
+
+## Running Tests
+
+```bash
+python3 -m pytest -v
+```
+
+## Generating Allure Results
+
+```bash
+python3 -m pytest --alluredir=allure_results
+```
+
+## Viewing the Allure Report
+
+```bash
+allure serve allure_results
+```

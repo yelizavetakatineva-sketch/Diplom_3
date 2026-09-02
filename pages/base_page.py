@@ -14,11 +14,11 @@ class BasePage:
         self.driver = driver
         self.wait = WebDriverWait(driver, self.DEFAULT_TIMEOUT)
 
-    @allure.step('Открыть страницу {url}')
+    @allure.step('Open page {url}')
     def open(self, url):
         self.driver.get(url)
 
-    @allure.step('Нажать на элемент')
+    @allure.step('Click an element')
     def click(self, locator):
         element = self.wait.until(
             EC.element_to_be_clickable(locator)
@@ -32,17 +32,17 @@ class BasePage:
                 element
             )
 
-    @allure.step('Найти видимый элемент')
+    @allure.step('Find a visible element')
     def find(self, locator):
         return self.wait.until(
             EC.visibility_of_element_located(locator)
         )
 
-    @allure.step('Получить текст элемента')
+    @allure.step('Get element text')
     def get_text(self, locator):
         return self.find(locator).text
 
-    @allure.step('Дождаться изменения текста элемента')
+    @allure.step('Wait for element text to change')
     def wait_for_text_to_change(self, locator, initial_text):
         WebDriverWait(
             self.driver,
@@ -53,7 +53,7 @@ class BasePage:
 
         return self.get_text(locator)
 
-    @allure.step('Дождаться увеличения числового значения элемента')
+    @allure.step('Wait for numeric element value to increase')
     def wait_for_number_to_increase(self, locator, initial_number):
         WebDriverWait(
             self.driver,
@@ -67,21 +67,21 @@ class BasePage:
 
         return int(self.get_text(locator))
 
-    @allure.step('Дождаться перехода на страницу {url}')
+    @allure.step('Wait for navigation to {url}')
     def wait_for_url(self, url):
         self.wait.until(EC.url_to_be(url))
 
-    @allure.step('Получить текущий URL')
+    @allure.step('Get current URL')
     def get_current_url(self):
         return self.driver.current_url
 
-    @allure.step('Дождаться исчезновения элемента')
+    @allure.step('Wait for an element to disappear')
     def wait_until_hidden(self, locator):
         return self.wait.until(
             EC.invisibility_of_element_located(locator)
         )
 
-    @allure.step('Перетащить ингредиент в конструктор')
+    @allure.step('Drag ingredient to the constructor')
     def drag_and_drop(self, source_locator, target_locator):
         source = self.find(source_locator)
         target = self.find(target_locator)
@@ -106,7 +106,7 @@ class BasePage:
             );
         """, source, target)
 
-    @allure.step('Дождаться исчезновения всех элементов')
+    @allure.step('Wait for all elements to disappear')
     def wait_until_all_hidden(self, locator):
         self.wait.until(
             lambda driver: not any(

@@ -8,7 +8,7 @@ from urls import Urls
 
 class TestOrderFeed:
 
-    @allure.title('Увеличение счётчика заказов за всё время')
+    @allure.title('Increase the total orders counter')
     def test_total_orders_increases(self, driver, user_data):
         feed_page = FeedPage(driver)
         login_page = LoginPage(driver)
@@ -36,7 +36,7 @@ class TestOrderFeed:
 
         assert total_after > total_before
 
-    @allure.title('Увеличение счётчика заказов за сегодня')
+    @allure.title('Increase the today orders counter')
     def test_today_orders_increases(self, driver, user_data):
         feed_page = FeedPage(driver)
         login_page = LoginPage(driver)
@@ -64,7 +64,7 @@ class TestOrderFeed:
 
         assert today_after > today_before
 
-    @allure.title('Номер нового заказа появляется в разделе «В работе»')
+    @allure.title('Display a new order number in the "In Progress" section')
     def test_order_appears_in_progress(self, driver, user_data):
         feed_page = FeedPage(driver)
         login_page = LoginPage(driver)
@@ -86,4 +86,4 @@ class TestOrderFeed:
         feed_page.open(Urls.FEED_PAGE)
         feed_page.wait_order_in_progress(order_number)
 
-        assert order_number in feed_page.get_orders_in_progress() 
+        assert order_number in feed_page.get_orders_in_progress()

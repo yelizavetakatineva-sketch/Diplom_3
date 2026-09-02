@@ -7,7 +7,7 @@ from pages.locators import FeedPageLocators
 class FeedPage(BasePage):
 
     @allure.step(
-        'Получить количество выполненных заказов за всё время'
+        'Get the total number of completed orders'
     )
     def get_total_orders(self):
         return int(
@@ -15,21 +15,21 @@ class FeedPage(BasePage):
         )
 
     @allure.step(
-        'Получить количество выполненных заказов за сегодня'
+        'Get the number of orders completed today'
     )
     def get_today_orders(self):
         return int(
             self.get_text(FeedPageLocators.TODAY_ORDERS)
         )
 
-    @allure.step('Получить номера заказов в работе')
+    @allure.step('Get order numbers in progress')
     def get_orders_in_progress(self):
         return self.get_text(
             FeedPageLocators.ORDERS_IN_PROGRESS
         )
 
     @allure.step(
-        'Дождаться заказа №{order_number} в разделе «В работе»'
+        'Wait for order #{order_number} to appear in the "In Progress" section'
     )
     def wait_order_in_progress(self, order_number):
         self.wait.until(
@@ -39,7 +39,7 @@ class FeedPage(BasePage):
         )
 
     @allure.step(
-        'Дождаться увеличения счётчика заказов за всё время'
+        'Wait for the total orders counter to increase'
     )
     def wait_total_orders_increase(self, total_before):
         return self.wait_for_number_to_increase(
@@ -48,7 +48,7 @@ class FeedPage(BasePage):
         )
 
     @allure.step(
-        'Дождаться увеличения счётчика заказов за сегодня'
+        'Wait for the today orders counter to increase'
     )
     def wait_today_orders_increase(self, today_before):
         return self.wait_for_number_to_increase(

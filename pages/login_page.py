@@ -6,7 +6,7 @@ from pages.locators import LoginPageLocators
 
 class LoginPage(BasePage):
 
-    @allure.step('Авторизоваться с email {email}')
+    @allure.step('Log in with email {email}')
     def login(self, email, password):
         self.find(LoginPageLocators.EMAIL_INPUT).send_keys(email)
         self.find(LoginPageLocators.PASSWORD_INPUT).send_keys(password)

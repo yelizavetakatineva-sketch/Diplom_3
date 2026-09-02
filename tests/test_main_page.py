@@ -6,7 +6,7 @@ from urls import Urls
 
 class TestMainPage:
 
-    @allure.title('Переход в Ленту заказов')
+    @allure.title('Navigate to the Order Feed')
     def test_open_order_feed(self, driver):
         main_page = MainPage(driver)
 
@@ -15,7 +15,7 @@ class TestMainPage:
 
         assert main_page.get_current_url() == Urls.FEED_PAGE
 
-    @allure.title('Переход в Конструктор')
+    @allure.title('Navigate to the Constructor')
     def test_open_constructor(self, driver):
         main_page = MainPage(driver)
 
@@ -27,7 +27,7 @@ class TestMainPage:
 
         assert main_page.get_current_url() == Urls.MAIN_PAGE
 
-    @allure.title('Открытие окна с деталями ингредиента')
+    @allure.title('Open the ingredient details modal')
     def test_open_ingredient_modal(self, driver):
         main_page = MainPage(driver)
 
@@ -35,8 +35,7 @@ class TestMainPage:
 
         assert main_page.get_ingredient_modal().is_displayed()
 
-
-    @allure.title('Закрытие окна с деталями ингредиента')
+    @allure.title('Close the ingredient details modal')
     def test_close_ingredient_modal(self, driver):
         main_page = MainPage(driver)
 
@@ -45,9 +44,9 @@ class TestMainPage:
 
         main_page.close_ingredient_modal()
 
-        assert main_page.wait_modal_closed()    
+        assert main_page.wait_modal_closed()
 
-    @allure.title('Увеличение счётчика ингредиента')
+    @allure.title('Increase the ingredient counter')
     def test_ingredient_counter(self, driver):
         main_page = MainPage(driver)
 
